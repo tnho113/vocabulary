@@ -69,11 +69,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 footer a{color:#fff;font-weight:700}
 footer .slogan{font:800 18px "Exo 2",sans-serif;color:var(--gr);letter-spacing:.5px}
 footer small{color:#d9cdea}
-.chat{display:flex;gap:10px;margin-top:8px}
-.chat a{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.chat{display:flex;gap:8px;margin-top:8px}
+.chat a{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:1.5px solid #1FAF6E;border-radius:999px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;transition:background .15s}
+.chat a:hover,.chat a:focus-visible{background:#1FAF6E}
 .chat img{filter:brightness(0) invert(1);display:block}
-.chat .zalo{background:#0068FF;padding:0 14px}.chat .zalo img{margin:-6px 0}.chat .tele{background:#229ED9}
-.chat a:hover{filter:brightness(1.1)}
+.chat .zalo{padding:0 10px}.chat .zalo img{margin:-6px 0}
 .is-app #home{display:none}.is-app body{overflow:hidden}
 body:not(.en-on) .en{display:none!important}body.en-on .vi{display:none!important}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.need{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}}
@@ -192,8 +192,8 @@ if (id && /^[A-Za-z0-9_-]{20,}$/.test(id)) {
     <div class="vi">Cần hỗ trợ? <b>Nery Nho</b> (Team IT E-WIT)</div>
     <div class="en">Need help? <b>Nery Nho</b> (E-WIT IT Team)</div>
     <div class="chat">
-      <a class="zalo" id="cZalo" href="#" target="_blank" rel="noopener" aria-label="Zalo"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/zalo.svg" alt="Zalo" width="40" height="40"></a>
-      <a class="tele" id="cTele" href="#" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/telegram.svg" alt="" width="18" height="18">Telegram</a>
+      <a class="zalo" id="cZalo" href="#" target="_blank" rel="noopener" aria-label="Zalo"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/zalo.svg" alt="Zalo" width="34" height="34"></a>
+      <a class="tele" id="cTele" href="#" target="_blank" rel="noopener"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13/icons/telegram.svg" alt="" width="15" height="15">Telegram</a>
     </div>
   </div>
 </div></footer>
