@@ -70,7 +70,7 @@ footer a{color:#fff;font-weight:700}
 footer .slogan{font:800 18px "Exo 2",sans-serif;color:var(--gr);letter-spacing:.5px}
 footer small{color:#d9cdea}
 .is-app #home{display:none}.is-app body{overflow:hidden}
-.en{display:none}body.en-on .en{display:revert}body.en-on .vi{display:none}
+body:not(.en-on) .en{display:none!important}body.en-on .vi{display:none!important}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.need{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.steps,.need,.feat{grid-template-columns:1fr}}
 </style>
