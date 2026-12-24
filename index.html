@@ -4,19 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ôn từ vựng · E-WIT</title>
-<meta name="description" content="Web app dẫn lớp ôn từ vựng của E-WIT">
+<meta name="description" content="Tự làm web app dẫn lớp ôn từ vựng tiếng Anh từ Google Sheet · Build your own vocabulary review web app from a Google Sheet">
 <meta name="theme-color" content="#3D0A6E">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="alternate icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Exo+2:wght@700;800&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#FCFAFE;font:16px/1.6 system-ui,"Be Vietnam Pro",sans-serif;color:#2B2238}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
-  .box{max-width:620px;margin:60px auto;padding:24px;background:#fff;border:1px solid #ECE3F6;border-radius:20px}
-  .brand{font:800 20px sans-serif;color:#3D0A6E}.brand b{color:#1FAF6E}
-  a{color:#137A4C;font-weight:600}
+:root{--pu:#3D0A6E;--gr:#1FAF6E;--grd:#137A4C;--lav:#ECE3F6;--soft:#F7F2FB;--pink:#FBE4EE;--cream:#FFF4DC;--mint:#E3F6EC;--ink:#2B2238;--mut:#6B5E7B;--bg:#FCFAFE}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif}
+iframe.app{position:fixed;inset:0;width:100%;height:100%;border:0}
+a{color:var(--grd)}
+h1,h2,h3,.brand{font-family:"Exo 2",sans-serif;color:var(--pu);line-height:1.2}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.brand svg{width:34px;height:34px}.brand b{color:var(--gr)}
+.lang{display:flex;border:1px solid var(--lav);border-radius:999px;overflow:hidden;background:#fff}
+.lang button{border:0;background:none;padding:6px 14px;font:600 14px "Be Vietnam Pro",sans-serif;color:var(--mut);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--pu);color:#fff}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:28px 0 44px}
+.hero h1{font-size:clamp(30px,4.6vw,48px);margin:10px 0 14px}.hero h1 span{color:var(--gr)}
+.pill{display:inline-block;background:var(--mint);color:var(--grd);font-weight:600;font-size:13px;padding:4px 12px;border-radius:999px}
+.lead{font-size:18px;color:var(--mut);margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.main{background:var(--gr);color:#fff;box-shadow:0 6px 18px rgba(31,175,110,.28)}
+.btn.main:hover{background:var(--grd)}
+.btn.ghost{background:#fff;color:var(--pu);border:1.5px solid var(--lav)}
+.btn.ghost:hover{border-color:var(--pu)}
+.preview{background:#fff;border:1px solid var(--lav);border-radius:22px;padding:18px;box-shadow:0 14px 40px rgba(61,10,110,.08)}
+.preview .bar{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.preview .bar i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--lav);color:var(--mut)}
+.preview .bar i.on{background:var(--pu);color:#fff;border-color:var(--pu)}
+.preview .w{font-family:"Exo 2",sans-serif;font-size:30px;font-weight:800;color:var(--pu)}
+.preview .ipa{color:var(--mut)}.preview .vn{color:var(--grd);font-weight:600}
+.preview .ex{background:var(--cream);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+section{padding:40px 0;border-top:1px solid var(--lav)}
+section h2{font-size:28px;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 24px}
+.need{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.need div{background:#fff;border:1px solid var(--lav);border-radius:16px;padding:16px}
+.need b{display:block;color:var(--pu)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--lav);border-radius:18px;padding:18px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pu);color:#fff;font:800 16px "Exo 2",sans-serif;margin-bottom:10px}
+.step h3{font-size:17px;margin:0 0 6px}.step p{margin:0;font-size:14px;color:var(--mut)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feat div{background:var(--soft);border-radius:16px;padding:16px}
+.feat b{display:block;color:var(--pu);margin-bottom:2px}
+.feat span{font-size:14px;color:var(--mut)}
+details{background:#fff;border:1px solid var(--lav);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;color:var(--pu)}
+details p{margin:10px 0 0;color:var(--mut)}
+code{background:var(--soft);padding:1px 6px;border-radius:6px;font-size:14px}
+.note{background:var(--pink);border-radius:14px;padding:12px 16px;font-size:14px;margin-top:18px}
+footer{background:var(--pu);color:#fff;margin-top:20px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding:30px 20px}
+footer a{color:#fff;font-weight:700}
+footer .slogan{font:800 18px "Exo 2",sans-serif;color:var(--gr);letter-spacing:.5px}
+footer small{color:#d9cdea}
+.is-app #home{display:none}.is-app body{overflow:hidden}
+.en{display:none}body.en-on .en{display:revert}body.en-on .vi{display:none}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.need{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps,.need,.feat{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -26,17 +82,130 @@ var EXEC = "https://script.google.com/macros/s/AKfycbz72rgpz_suhtGPhJuTZwpq_pkVu
 var q = new URLSearchParams(location.search), id = (q.get("id") || "").trim();
 if (id && /^[A-Za-z0-9_-]{20,}$/.test(id)) {
   var f = document.createElement("iframe");
+  f.className = "app";
   f.src = EXEC + "?id=" + encodeURIComponent(id) + (q.get("moi") ? "&moi=1" : "");
   f.title = "Ôn từ vựng";
   f.allow = "autoplay; fullscreen; clipboard-write";
   document.body.appendChild(f);
-} else {
-  document.body.innerHTML =
-    '<div class="box"><div class="brand">E-<b>W</b>IT · Ôn từ vựng</div>' +
-    '<p>Trang này mở bằng <b>link riêng của từng nhóm</b>. Link nằm ở ô <b>Link web app</b>, tab <b>Bắt đầu</b> trong Google Sheet của nhóm.</p>' +
-    '<p>Xem thử bản ví dụ: <a href="?id=1cDawdAvOTL_HhRBft8tSO_KTTXGOfmB4Cr9zx5UiLRI">500 Health Vocabulary</a>.</p>' +
-    '<p style="color:#6B5E7B;font-size:14px">Muốn tự làm web app cho nhóm mình? Liên hệ Ban IT E-WIT để nhận file mẫu.</p></div>';
+  document.documentElement.className = "is-app";
 }
+</script>
+<div id="home">
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="E-WIT">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#3D0A6E" stroke-width="6" stroke-linejoin="round"><path d="M6 42 L19 30 L32 42 L19 54 Z"/><path d="M32 42 L45 30 L58 42 L45 54 Z"/></g><path fill="#1FAF6E" d="M32 34 C22 28 22 12 41 6 C45 20 41 30 32 34 Z"/></svg>
+      <span>E-<b>W</b>IT · <span class="vi">Ôn từ vựng</span><span class="en">Vocabulary</span></span>
+    </a>
+    <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+      <button type="button" data-l="vi" aria-pressed="true">VI</button>
+      <button type="button" data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <span class="pill vi">Miễn phí · cho cộng đồng E-WIT và bất kỳ ai cần</span>
+      <span class="pill en">Free · for the E-WIT community and anyone who needs it</span>
+      <h1 class="vi">Tự làm web app <span>dẫn lớp ôn từ vựng</span> cho nhóm của bạn</h1>
+      <h1 class="en">Build your own <span>vocabulary review</span> web app for your group</h1>
+      <p class="lead vi">Chỉ cần một Google Sheet và một tài liệu tiếng Anh. AI giúp bạn lập bảng từ, web app tự chia buổi, tự đọc phát âm và dẫn lớp qua 6 bước. Không cần biết lập trình.</p>
+      <p class="lead en">All you need is a Google Sheet and an English document. AI turns it into a word list, and the web app splits it into sessions, reads every word aloud and walks your class through 6 steps. No coding needed.</p>
+      <div class="btns">
+        <a class="btn main" href="https://docs.google.com/spreadsheets/d/1AnodeEtDhhqAwzhnfxc27f_XlUxhz-HxrSxKZsxD7Xc/copy" target="_blank" rel="noopener"><span class="vi">＋ Tạo bản sao file mẫu</span><span class="en">＋ Copy the template</span></a>
+        <a class="btn ghost" href="?id=1cDawdAvOTL_HhRBft8tSO_KTTXGOfmB4Cr9zx5UiLRI"><span class="vi">▶ Xem bản ví dụ</span><span class="en">▶ See a live example</span></a>
+      </div>
+    </div>
+    <div class="preview" aria-hidden="true">
+      <div class="bar"><i>Mở đầu</i><i>Ôn tập</i><i>Khởi động</i><i class="on">Bản đồ từ mới</i><i>Shadowing</i><i>Chốt bài</i></div>
+      <div class="w">encourage 🔊</div>
+      <div class="ipa">/ɪnˈkɜːrɪdʒ/ · v.</div>
+      <div class="vn">khuyến khích, động viên</div>
+      <div class="ex">Encourage your partner to exercise with you.</div>
+    </div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <h2 class="vi">Bạn cần chuẩn bị</h2><h2 class="en">What you need</h2>
+  <div class="need">
+    <div><b class="vi">Tài khoản Google</b><b class="en">A Google account</b><span class="vi">Gmail cá nhân là được.</span><span class="en">A personal Gmail works.</span></div>
+    <div><b class="vi">Tài liệu tiếng Anh</b><b class="en">An English document</b><span class="vi">PDF, ảnh, bài đọc hoặc danh sách từ bất kỳ.</span><span class="en">Any PDF, photo, reading text or word list.</span></div>
+    <div><b class="vi">Claude hoặc Gemini</b><b class="en">Claude or Gemini</b><span class="vi">Bản miễn phí là đủ.</span><span class="en">The free plan is enough.</span></div>
+    <div><b class="vi">Khoảng 20 phút</b><b class="en">About 20 minutes</b><span class="vi">Làm trên máy tính cho dễ.</span><span class="en">Easiest on a computer.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="vi">5 bước để có web app</h2><h2 class="en">5 steps to your web app</h2>
+  <p class="sub vi">Các bước này cũng nằm trong tab <b>Bắt đầu</b> của file mẫu, có ô tick để đánh dấu.</p>
+  <p class="sub en">The same steps are in the <b>Bắt đầu</b> (Start) tab of the template, with tick boxes.</p>
+  <div class="steps">
+    <div class="step"><h3 class="vi">Tạo bản sao</h3><h3 class="en">Make a copy</h3><p class="vi">Bấm nút <b>Tạo bản sao file mẫu</b> ở trên ▸ <b>Tạo bản sao</b>. File thuộc về bạn.</p><p class="en">Click <b>Copy the template</b> above ▸ <b>Make a copy</b>. The file is yours.</p></div>
+    <div class="step"><h3 class="vi">Nhờ AI lập bảng từ</h3><h3 class="en">Let AI build the list</h3><p class="vi">Tab <b>Câu lệnh AI</b>: copy Câu lệnh 1, gửi cho Claude hoặc Gemini kèm tài liệu ▸ bấm Copy kết quả ▸ dán vào tab <b>TU_VUNG</b>, ô A2. Câu lệnh 2 và 3 gửi tiếp trong cùng cuộc trò chuyện.</p><p class="en">Tab <b>Câu lệnh AI</b> (AI prompts): copy Prompt 1, send it to Claude or Gemini with your document ▸ copy the result ▸ paste into tab <b>TU_VUNG</b>, cell A2. Send Prompts 2 and 3 in the same chat.</p></div>
+    <div class="step"><h3 class="vi">Xem cột Kiểm tra</h3><h3 class="en">Check the rows</h3><p class="vi">Cột xám cuối tab: <b>✓</b> là ổn, <b>⚠</b> là nên xem lại dòng đó.</p><p class="en">The grey last column: <b>✓</b> means fine, <b>⚠</b> means check that row.</p></div>
+    <div class="step"><h3 class="vi">Điền tab Bắt đầu</h3><h3 class="en">Fill in the settings</h3><p class="vi">Tên bộ từ, nguồn, số từ mỗi buổi, cách gọi buổi (Day, Buổi, Bài, Lesson); ngày học và các thứ học nếu muốn.</p><p class="en">List name, source, words per session, what to call a session (Day, Lesson…); start date and weekdays if you like.</p></div>
+    <div class="step"><h3 class="vi">Chia sẻ và mở link</h3><h3 class="en">Share and open</h3><p class="vi">Chia sẻ ▸ <b>Bất kỳ ai có đường liên kết – Người xem</b> ▸ dán link vào ô <b>Link Sheet của bạn</b>. Ô <b>Link web app</b> tự hiện link để gửi lớp.</p><p class="en">Share ▸ <b>Anyone with the link – Viewer</b> ▸ paste the link into <b>Link Sheet của bạn</b>. Your web app link appears in <b>Link web app</b>.</p></div>
+  </div>
+  <p class="note vi">Hướng dẫn trong file mẫu và 3 câu lệnh AI hiện bằng tiếng Việt; nghĩa của từ được soạn bằng tiếng Việt.</p>
+  <p class="note en">Note: the template and its AI prompts are currently in Vietnamese, and word meanings are written in Vietnamese. If you need another language, contact the IT team below.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="vi">Web app có gì</h2><h2 class="en">What the web app does</h2>
+  <div class="feat">
+    <div><b class="vi">6 bước dẫn lớp</b><b class="en">6 guided steps</b><span class="vi">Mở đầu · Ôn tập · Khởi động · Bản đồ từ mới · Shadowing · Chốt bài, kèm lời dẫn cho host.</span><span class="en">Opening · Review · Warm-up · Word map · Shadowing · Wrap-up, with host scripts.</span></div>
+    <div><b class="vi">Giọng đọc tự động</b><b class="en">Built-in pronunciation</b><span class="vi">Bấm 🔊 để nghe từ và câu ví dụ, có chế độ đọc chậm.</span><span class="en">Tap 🔊 to hear words and example sentences, with a slow mode.</span></div>
+    <div><b class="vi">Tự chia buổi</b><b class="en">Automatic sessions</b><span class="vi">Theo số từ mỗi buổi bạn chọn, tự tính ngày học và mở đúng buổi hôm nay.</span><span class="en">Split by your words-per-session, with dates and today's session opened first.</span></div>
+    <div><b class="vi">Ôn bài cũ và quiz</b><b class="en">Review and quiz</b><span class="vi">Tự ôn từ của buổi trước, câu điền từ và quiz nhanh cuối buổi.</span><span class="en">Reviews the previous session, fill-in-the-blank and a quick quiz at the end.</span></div>
+    <div><b class="vi">Dùng trên Zoom</b><b class="en">Made for Zoom</b><span class="vi">Chia sẻ màn hình và tick "Chia sẻ âm thanh" để cả lớp cùng nghe.</span><span class="en">Share your screen with "Share sound" so the whole class hears it.</span></div>
+    <div><b class="vi">Nhúng Google Sites</b><b class="en">Embed anywhere</b><span class="vi">Dán link vào Google Sites hoặc gửi thẳng cho lớp qua Zalo.</span><span class="en">Embed in Google Sites or send the link straight to your class.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="vi">Hỏi nhanh</h2><h2 class="en">FAQ</h2>
+  <details class="vi"><summary>Sửa Sheet bao lâu thì web app cập nhật?</summary><p>Tối đa 5 phút. Muốn xem ngay, thêm <code>&amp;moi=1</code> vào cuối link web app.</p></details>
+  <details class="en"><summary>How soon do Sheet edits show up?</summary><p>Within 5 minutes. To see them right away, add <code>&amp;moi=1</code> to the end of your web app link.</p></details>
+  <details class="vi"><summary>Muốn thêm từ hoặc đổi số từ mỗi buổi?</summary><p>Thêm từ: dán tiếp vào cuối tab TU_VUNG, buổi mới tự có. Đổi số từ mỗi buổi: sửa 1 ô ở tab Bắt đầu, web app tự chia lại.</p></details>
+  <details class="en"><summary>How do I add words or change the session size?</summary><p>Paste new rows at the end of tab TU_VUNG and new sessions appear. Change "Số từ mỗi buổi" (words per session) in the Start tab and the app re-splits.</p></details>
+  <details class="vi"><summary>Không có phiếu ôn tập (Review) thì sao?</summary><p>Để trống tab ON_TAP, web app tự ôn toàn bộ từ của buổi trước. Muốn phiếu ôn riêng thì dùng Câu lệnh 3, trường hợp B: AI chọn từ (tất cả hoặc ngẫu nhiên) và soạn câu điền mới.</p></details>
+  <details class="en"><summary>I don't have a review sheet.</summary><p>Leave tab ON_TAP empty and the app reviews every word from the previous session. For a custom review, use Prompt 3, case B: AI picks words (all or random) and writes new fill-in sentences.</p></details>
+  <details class="vi"><summary>Web app báo "lệch cột"?</summary><p>Một dòng ở tab NGAY bị dịch ô khi dán. Xem cột Kiểm tra của tab NGAY, so từng ô với tiêu đề hàng 1, rồi chèn hoặc xoá ô cho khớp.</p></details>
+  <details class="en"><summary>The app says a row is "shifted"?</summary><p>A row in tab NGAY moved by one cell when pasted. Check the NGAY tab's Kiểm tra column, compare each cell with the header row, then insert or delete a cell to realign.</p></details>
+  <details class="vi"><summary>Dữ liệu của tôi có an toàn không?</summary><p>Sheet thuộc tài khoản của bạn. Web app chỉ đọc Sheet ở chế độ xem, không sửa, không lưu lại dữ liệu.</p></details>
+  <details class="en"><summary>Is my data safe?</summary><p>The Sheet stays in your own account. The web app only reads it (view-only) and never edits or stores your data.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <div>
+    <div class="slogan">E-WIT · PAY IT FORWARD</div>
+    <small class="vi">Bản ví dụ: 500 Health Vocabulary · Nguồn: Teacher Okie.</small>
+    <small class="en">Example content: 500 Health Vocabulary · Source: Teacher Okie.</small>
+  </div>
+  <div>
+    <div class="vi">Cần hỗ trợ? <b>Nery Nho</b> (Team IT E-WIT)</div>
+    <div class="en">Need help? <b>Nery Nho</b> (E-WIT IT Team)</div>
+    <a href="tel:+84944457766">0944.45.7766</a>
+  </div>
+</div></footer>
+</div>
+<script>
+(function(){
+  if (document.documentElement.className === "is-app") return;
+  var btns = document.querySelectorAll(".lang button");
+  function set(l){
+    document.body.classList.toggle("en-on", l === "en");
+    document.documentElement.lang = l;
+    document.title = l === "en" ? "Vocabulary review · E-WIT" : "Ôn từ vựng · E-WIT";
+    btns.forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.l === l ? "true" : "false"); });
+    try { localStorage.setItem("ewit-lang", l); } catch (e) {}
+  }
+  var l = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+  if (l !== "en" && l !== "vi") { try { l = localStorage.getItem("ewit-lang"); } catch (e) { l = null; } }
+  set(l === "en" ? "en" : "vi");
+  btns.forEach(function(b){ b.addEventListener("click", function(){ set(b.dataset.l); }); });
+})();
 </script>
 </body>
 </html>
