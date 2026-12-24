@@ -69,6 +69,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 footer a{color:#fff;font-weight:700}
 footer .slogan{font:800 18px "Exo 2",sans-serif;color:var(--gr);letter-spacing:.5px}
 footer small{color:#d9cdea}
+.chat{display:flex;gap:10px;margin-top:8px}
+.chat a{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.chat a::before{content:"💬"}
+.chat .zalo{background:#0068FF}.chat .tele{background:#229ED9}
+.chat a:hover{filter:brightness(1.1)}
 .is-app #home{display:none}.is-app body{overflow:hidden}
 body:not(.en-on) .en{display:none!important}body.en-on .vi{display:none!important}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.need{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}}
@@ -186,7 +191,10 @@ if (id && /^[A-Za-z0-9_-]{20,}$/.test(id)) {
   <div>
     <div class="vi">Cần hỗ trợ? <b>Nery Nho</b> (Team IT E-WIT)</div>
     <div class="en">Need help? <b>Nery Nho</b> (E-WIT IT Team)</div>
-    <a href="tel:+84944457766">0944.45.7766</a>
+    <div class="chat">
+      <a class="zalo" id="cZalo" href="#" target="_blank" rel="noopener">Zalo</a>
+      <a class="tele" id="cTele" href="#" target="_blank" rel="noopener">Telegram</a>
+    </div>
   </div>
 </div></footer>
 </div>
@@ -205,6 +213,10 @@ if (id && /^[A-Za-z0-9_-]{20,}$/.test(id)) {
   if (l !== "en" && l !== "vi") { try { l = localStorage.getItem("ewit-lang"); } catch (e) { l = null; } }
   set(l === "en" ? "en" : "vi");
   btns.forEach(function(b){ b.addEventListener("click", function(){ set(b.dataset.l); }); });
+  // Liên hệ Team IT: số không hiện trên trang, chỉ dùng để mở Zalo / Telegram.
+  var p = ["0944", "457", "766"].join("");
+  document.getElementById("cZalo").href = "https://zalo.me/" + p;
+  document.getElementById("cTele").href = "https://t.me/+84" + p.slice(1);
 })();
 </script>
 </body>
