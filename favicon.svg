@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- E-WIT · biểu tượng giản lược cho favicon (vẽ lại theo mô tả Brand Guide: lá xanh trên vô cực ghép từ 2 hình thoi tím). Thay bằng file gốc khi có. -->
+  <g fill="none" stroke="#3D0A6E" stroke-width="6" stroke-linejoin="round">
+    <path d="M6 42 L19 30 L32 42 L19 54 Z"/>
+    <path d="M32 42 L45 30 L58 42 L45 54 Z"/>
+  </g>
+  <path fill="#1FAF6E" d="M32 34 C22 28 22 12 41 6 C45 20 41 30 32 34 Z"/>
+</svg>
